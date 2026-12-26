@@ -1,0 +1,32 @@
+services:
+  cubby:
+    build: .
+    image: cubby:latest
+    container_name: cubby
+    restart: unless-stopped
+    # LocalSend UDP multicast discovery (224.0.0.167:53317) requires host network mode on Linux.
+    # If you do not use LocalSend multicast, you may switch to `ports: ["8080:8080"]`.
+    network_mode: host
+    volumes:
+      - ./data:/data
+      # Optional: mount host folders directly
+      # - /srv/photos:/mnt/photos:ro
+    environment:
+      CUBBY_LISTEN: ":8080"
+      CUBBY_DATA_DIR: "/data"
+      CUBBY_MEMORY_LIMIT: "64MiB"
+      CUBBY_LOCALSEND_ENABLED: "true"
+      CUBBY_LOCALSEND_ALIAS: "Cubby"
+      # Optional: storageui-compatible environment mounts (marked `env` in UI)
+      # STORAGE_1_NAME: "Photos"
+      # STORAGE_1_TYPE: "local"
+      # STORAGE_1_PATH: "/mnt/photos"
+      # STORAGE_1_READ_ONLY: "true"
+      # STORAGE_2_NAME: "R2 Bucket"
+      # STORAGE_2_TYPE: "s3"
+      # STORAGE_2_ENDPOINT: "https://<account>.r2.cloudflarestorage.com"
+      # STORAGE_2_REGION: "auto"
+      # STORAGE_2_BUCKET: "my-bucket"
+      # STORAGE_2_ACCESS_KEY: "..."
+      # STORAGE_2_SECRET_KEY: "..."
+      # STORAGE_2_DIRECT: "true"

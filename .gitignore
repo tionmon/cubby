@@ -1,0 +1,28 @@
+# Binaries & build outputs
+/bin/
+/dist/
+/cubby
+/cubby.exe
+*.exe
+*.test
+*.out
+coverage.txt
+
+# Runtime data
+/data/
+/tmp/
+*.db
+*.db-wal
+*.db-shm
+
+# Web
+web/node_modules/
+web/.svelte-kit/
+internal/webassets/dist/*
+!internal/webassets/dist/.gitkeep
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,33 @@
+# Cubby (格子) configuration example
+listen = ":8080"
+data_dir = "./data"
+memory_limit = "64MiB"
+public_url = ""          # e.g. "https://box.example.com"
+preview_origin = ""      # optional isolated preview subdomain
+
+[guest]
+upload_enabled = false
+max_file_size = "100MiB"
+max_expire = "24h"
+quota = "2GiB"
+
+[share]
+code_length = 6          # 6 chars default; shares > 7 days auto-upgrade to 8 chars
+
+[localsend]
+enabled = false
+alias = "Cubby"
+port = 53317
+pin = ""
+auto_accept = false
+inbox_mount = "store"
+inbox_dir = "/inbox/localsend"
+
+[oidc]
+enabled = false
+issuer = ""
+client_id = ""
+client_secret = ""
+redirect_url = ""
+auto_register = false
+display_name = "OIDC"

@@ -1,0 +1,18 @@
+[Unit]
+Description=Cubby Self-Hosted File, Share, Memo & LocalSend Hub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cubby
+Group=cubby
+WorkingDirectory=/var/lib/cubby
+ExecStart=/usr/local/bin/cubby serve --config /etc/cubby/cubby.toml
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,89 @@
+/* Markdown & highlight.js code block styling (lazy-loaded with $lib/markdown) */
+.cubby-md {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  word-break: break-word;
+}
+.cubby-md > * + * { margin-top: 0.65rem; }
+.cubby-md h1 { font-size: 1.45rem; font-weight: 700; line-height: 1.3; margin-top: 1rem; }
+.cubby-md h2 { font-size: 1.2rem; font-weight: 600; line-height: 1.35; margin-top: 0.9rem; }
+.cubby-md h3 { font-size: 1rem; font-weight: 600; margin-top: 0.75rem; }
+.cubby-md ul { list-style: disc; padding-left: 1.35rem; }
+.cubby-md ol { list-style: decimal; padding-left: 1.35rem; }
+.cubby-md li + li { margin-top: 0.2rem; }
+.cubby-md blockquote { border-left: 2px solid var(--border); padding-left: 0.85rem; color: var(--muted-foreground); }
+.cubby-md a { text-decoration: underline; text-underline-offset: 2px; }
+.cubby-md hr { border-color: var(--border); margin: 1rem 0; }
+.cubby-md table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.cubby-md th, .cubby-md td { border: 1px solid var(--border); padding: 0.35rem 0.6rem; text-align: left; }
+.cubby-md th { background: var(--surface); font-weight: 600; }
+.cubby-md img { max-width: 100%; border-radius: var(--radius); border: 1px solid var(--border); }
+.cubby-md-video { width: 100%; max-height: 28rem; border-radius: var(--radius); border: 1px solid var(--border); background: #000; margin: 0.5rem 0; }
+.cubby-md-audio { width: 100%; margin: 0.5rem 0; }
+.cubby-md :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--muted);
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.3rem;
+}
+.cubby-code-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  margin: 0.75rem 0;
+}
+.cubby-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted-foreground);
+  text-transform: lowercase;
+}
+.cubby-copy-code {
+  cursor: pointer;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.68rem;
+  transition: background-color 120ms;
+}
+.cubby-copy-code:hover { background: var(--accent); }
+.cubby-code-block pre {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  background: transparent;
+}
+.cubby-code-block pre code { background: transparent; padding: 0; font-family: inherit; }
+
+/* Syntax token colors (clean GitHub-like light & dark) */
+.hljs-comment, .hljs-quote { color: #6e7781; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-subst { color: #cf222e; font-weight: 500; }
+.hljs-string, .hljs-doctag, .hljs-regexp { color: #0a3069; }
+.hljs-title, .hljs-section, .hljs-selector-id { color: #8250df; font-weight: 500; }
+.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-tag .hljs-attr { color: #0550ae; }
+.hljs-type, .hljs-class .hljs-title, .hljs-built_in { color: #953800; }
+.hljs-attr, .hljs-attribute, .hljs-name, .hljs-property { color: #116329; }
+.hljs-addition { color: #116329; background: rgba(17, 99, 41, 0.1); }
+.hljs-deletion { color: #cf222e; background: rgba(207, 34, 46, 0.1); }
+
+.dark .hljs-comment, .dark .hljs-quote { color: #8b949e; }
+.dark .hljs-keyword, .dark .hljs-selector-tag, .dark .hljs-subst { color: #ff7b72; }
+.dark .hljs-string, .dark .hljs-doctag, .dark .hljs-regexp { color: #a5d6ff; }
+.dark .hljs-title, .dark .hljs-section, .dark .hljs-selector-id { color: #d2a8ff; }
+.dark .hljs-number, .dark .hljs-literal, .dark .hljs-variable, .dark .hljs-template-variable, .dark .hljs-tag .hljs-attr { color: #79c0ff; }
+.dark .hljs-type, .dark .hljs-class .hljs-title, .dark .hljs-built_in { color: #ffa657; }
+.dark .hljs-attr, .dark .hljs-attribute, .dark .hljs-name, .dark .hljs-property { color: #7ee787; }
+.dark .hljs-addition { color: #7ee787; background: rgba(46, 160, 67, 0.18); }
+.dark .hljs-deletion { color: #ffa198; background: rgba(248, 81, 73, 0.18); }
